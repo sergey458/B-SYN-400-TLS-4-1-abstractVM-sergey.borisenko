@@ -5,13 +5,16 @@
 ## MAKEFILE
 ##
 
-SRC	= 	main.cpp				\
-		Factory.cpp				\
-		Operands/Int8.cpp		\
-		Operands/Int16.cpp		\
-		Operands/Int32.cpp		\
-		Operands/Float.cpp 		\
-		Operands/Double.cpp		\
+SRC	= 	main.cpp					\
+		Factory.cpp					\
+		Parser.cpp					\
+		Operands/Int8.cpp			\
+		Operands/Int16.cpp			\
+		Operands/Int32.cpp			\
+		Operands/Float.cpp 			\
+		Operands/Double.cpp			\
+		myLib/isStringNumber.cpp 	\
+		myLib/readFile.cpp 			\
 
 OBJ = $(subst .cpp,.o,$(SRC))
 

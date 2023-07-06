@@ -10,7 +10,7 @@
 
 #include "IOperand.hpp"
 
-class Float {
+class Float : public IOperand {
     public:
         Float();
         std::string toString();

@@ -10,7 +10,7 @@
 
 #include "IOperand.hpp"
 
-class Double {
+class Double : public IOperand {
     public:
         Double();
         std::string toString();

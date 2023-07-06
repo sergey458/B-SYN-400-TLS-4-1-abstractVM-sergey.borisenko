@@ -10,7 +10,7 @@
 
 #include "IOperand.hpp"
 
-class Int32 {
+class Int32 : public IOperand {
     public:
         Int32();
         std::string toString();

@@ -5,7 +5,8 @@
 ## MAKEFILE
 ##
 
-SRC	= 	Factory.cpp				\
+SRC	= 	main.cpp				\
+		Factory.cpp				\
 		Operands/Int8.cpp		\
 		Operands/Int16.cpp		\
 		Operands/Int32.cpp		\

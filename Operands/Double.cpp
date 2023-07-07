@@ -6,15 +6,19 @@
 */
 
 #include "Double.hpp"
+#include "../myLib/myLib.hpp"
 
-Double::Double()
+Double::Double(const std::string& value)
 {
-
+    if (isStringNumber(value))
+        dbl = std::stod(value.c_str());
+    else
+        dbl = 0;
 }
 
 std::string Double::toString() const
 {
-    return "";
+    return std::to_string(dbl);
 }
 
 eOperandType Double::getType() const

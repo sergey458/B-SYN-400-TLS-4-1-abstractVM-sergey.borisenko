@@ -20,41 +20,38 @@ Factory::Factory()
 
 IOperand* createInt8(const std::string& value)
 {
-    Int8* int8 = new Int8();
+    Int8* int8 = new Int8(value);
 
     return int8;
 }
 
 IOperand* createInt16(const std::string& value)
 {
-    Int16* int16 = new Int16();
+    Int16* int16 = new Int16(value);
 
     return int16;
 }
 
 IOperand* createInt32(const std::string& value)
 {
-    Int32* int32 = new Int32();
+    Int32* int32 = new Int32(value);
 
     return int32;
 }
 
 IOperand* createFloat(const std::string& value)
 {
-    Float* _float = new Float();
+    Float* _float = new Float(value);
 
     return _float;
 }
 
 IOperand* createDouble(const std::string& value)
 {
-    Double* _double = new Double();
-    //Double _double;
+    Double* _double = new Double(value);
 
     return _double;
 }
-
-//IOperand* (*array[])(const std::string& value) = {createInt8, createInt16, createInt32, createFloat, createDouble};
 
 IOperand* Factory::createOperand(eOperandType type, const std::string &value)
 {
@@ -72,6 +69,5 @@ IOperand* Factory::createOperand(eOperandType type, const std::string &value)
     if (type == _Double)
         operand = array[4](value);
 
-    //Factory::arithmetics.push_back(operand);
     return operand;
 }

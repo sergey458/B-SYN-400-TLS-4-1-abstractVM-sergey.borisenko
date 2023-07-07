@@ -6,15 +6,19 @@
 */
 
 #include "Float.hpp"
+#include "../myLib/myLib.hpp"
 
-Float::Float()
+Float::Float(const std::string& value)
 {
-
+    if (isStringNumber(value))
+        flt = std::stof(value.c_str());
+    else
+        flt = 0;
 }
 
 std::string Float::toString() const
 {
-    return "";
+    return std::to_string(flt);
 }
 
 eOperandType Float::getType() const

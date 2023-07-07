@@ -11,8 +11,10 @@
 #include "IOperand.hpp"
 
 class Int16 : public IOperand {
+    private:
+        short shrt;
     public:
-        Int16();
+        Int16(const std::string& value);
         virtual std::string toString() const override;
         virtual eOperandType getType() const override;
         virtual IOperand* operator+(const IOperand &rhs) const override;

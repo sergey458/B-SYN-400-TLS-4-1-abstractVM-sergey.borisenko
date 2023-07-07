@@ -6,15 +6,20 @@
 */
 
 #include "Int32.hpp"
+#include "../myLib/myLib.hpp"
+#include <iostream>
 
-Int32::Int32()
+Int32::Int32(const std::string& value)
 {
-
+    if (isStringNumber(value))
+        nt = atoi(value.c_str());
+    else
+        nt = 0;
 }
 
 std::string Int32::toString() const
 {
-    return "";
+    return std::to_string(nt);
 }
 
 eOperandType Int32::getType() const

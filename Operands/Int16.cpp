@@ -6,15 +6,19 @@
 */
 
 #include "Int16.hpp"
+#include "../myLib/myLib.hpp"
 
-Int16::Int16()
+Int16::Int16(const std::string& value)
 {
-
+    if (isStringNumber(value))
+        shrt = atoi(value.c_str());
+    else
+        shrt = 0;
 }
 
 std::string Int16::toString() const
 {
-    return "";
+    return std::to_string(shrt);
 }
 
 eOperandType Int16::getType() const

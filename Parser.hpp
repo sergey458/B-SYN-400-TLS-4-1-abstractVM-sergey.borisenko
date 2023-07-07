@@ -9,13 +9,12 @@
 #define PARSER_HPP_
 
 #include "Factory.hpp"
+#include "Instructions.hpp"
 #include <string>
 #include <sstream>
 
-class Parser {
+class Parser : public Instructions {
     private:
-        std::string determine_number(std::string word);
-        int determine_type_and_number(std::string word);
         Factory *_facto;
     public:
         Parser(Factory *facto);

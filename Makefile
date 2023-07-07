@@ -8,6 +8,7 @@
 SRC	= 	main.cpp					\
 		Factory.cpp					\
 		Parser.cpp					\
+		Instructions.cpp			\
 		Operands/Int8.cpp			\
 		Operands/Int16.cpp			\
 		Operands/Int32.cpp			\

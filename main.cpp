@@ -23,7 +23,23 @@ int execute_file(std::string path_file)
     content_file = read_file(path_file);
     std::stringstream strstr(content_file);
     while (getline(strstr, line_file, '\n')) {
-        //std::cout << line_file << std::endl;
+        
+
+        // for (int i = 0; i < ((Instructions)parser).arithmetics.size(); i++) {
+        //     if (parser.arithmetics[i]->getType() == _Int8)
+        //         std::cout << "Int8 " << parser.arithmetics[i]->toString() << std::endl;
+        //     if (parser.arithmetics[i]->getType() == _Int16)
+        //         std::cout << "Int16 " << parser.arithmetics[i]->toString() << std::endl;
+        //     if (parser.arithmetics[i]->getType() == _Int32)
+        //         std::cout << "Int32 " << parser.arithmetics[i]->toString() << std::endl;
+        //     if (parser.arithmetics[i]->getType() == _Float)
+        //         std::cout << "Float " << parser.arithmetics[i]->toString() << std::endl;
+        //     if (parser.arithmetics[i]->getType() == _Double)
+        //         std::cout << "Double " << parser.arithmetics[i]->toString() << std::endl;
+        // }
+        // std::cout << "###############" << std::endl;
+
+
         if (parser.parse(line_file) == 84)
             return 84;
     }
@@ -39,23 +55,23 @@ int execute_file(std::string path_file)
     // }
     // std::cout << "#" << std::endl;
 
-    for (int i = 0; i < parser.arithmetics.size(); i++) {
-        if (parser.arithmetics[i]->getType() == _Int8) {
-            std::cout << "Int8 " << parser.arithmetics[i]->toString() << std::endl;
-        }
-        if (parser.arithmetics[i]->getType() == _Int16) {
-            std::cout << "Int16 " << parser.arithmetics[i]->toString() << std::endl;
-        }
-        if (parser.arithmetics[i]->getType() == _Int32) {
-            std::cout << "Int32 " << parser.arithmetics[i]->toString() << std::endl;
-        }
-        if (parser.arithmetics[i]->getType() == _Float) {
-            std::cout << "Float " << parser.arithmetics[i]->toString() << std::endl;
-        }
-        if (parser.arithmetics[i]->getType() == _Double) {
-            std::cout << "Double " << parser.arithmetics[i]->toString() << std::endl;
-        }
-    }
+    // for (int i = 0; i < ((Instructions)parser).arithmetics.size(); i++) {
+    //     if (parser.arithmetics[i]->getType() == _Int8) {
+    //         std::cout << "Int8 " << parser.arithmetics[i]->toString() << std::endl;
+    //     }
+    //     if (parser.arithmetics[i]->getType() == _Int16) {
+    //         std::cout << "Int16 " << parser.arithmetics[i]->toString() << std::endl;
+    //     }
+    //     if (parser.arithmetics[i]->getType() == _Int32) {
+    //         std::cout << "Int32 " << parser.arithmetics[i]->toString() << std::endl;
+    //     }
+    //     if (parser.arithmetics[i]->getType() == _Float) {
+    //         std::cout << "Float " << parser.arithmetics[i]->toString() << std::endl;
+    //     }
+    //     if (parser.arithmetics[i]->getType() == _Double) {
+    //         std::cout << "Double " << parser.arithmetics[i]->toString() << std::endl;
+    //     }
+    // }
     delete factory;
     return 0;
 }

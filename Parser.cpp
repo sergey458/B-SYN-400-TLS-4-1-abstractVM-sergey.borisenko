@@ -13,7 +13,13 @@
 
 Parser::Parser(Factory *facto) : Instructions(facto)
 {
-    _facto = facto;
+    factory = facto;
+}
+
+void Parser::print_result(void)
+{
+    //std::cout << "add: " << std::endl;
+    std::cout << arithmetics[arithmetics.size() - 1]->toString() << std::endl;
 }
 
 int Parser::parse(std::string str)
@@ -22,10 +28,12 @@ int Parser::parse(std::string str)
     std::string word = "";
     int counter = 0;
     bool createOperand = false;
-    //int retVal = 0;
     IOperand *operand = NULL;
 
-    //if (str == "add")
+    if (str == "add") {
+        add();
+        print_result();
+    }
 
     while (getline(strstr, word, ' ')) {
         if (counter == 1 && createOperand == true) {

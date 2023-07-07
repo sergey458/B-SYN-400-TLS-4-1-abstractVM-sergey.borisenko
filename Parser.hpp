@@ -14,12 +14,10 @@
 #include <sstream>
 
 class Parser : public Instructions {
-    private:
-        Factory *_facto;
     public:
         Parser(Factory *facto);
         int parse(std::string str);
-        std::vector<IOperand*> arithmetics;
+        void print_result(void);
 };
 
 #endif

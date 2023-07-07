@@ -28,7 +28,11 @@ eOperandType Int8::getType() const
 
 IOperand* Int8::operator+(const IOperand &rhs) const
 {
-    return NULL;
+    char rhsInt = atoi(rhs.toString().c_str());
+    char sum = this->chr + rhsInt;
+
+    Int8 *int8 = new Int8(std::to_string(sum));
+    return int8;
 }
 
 IOperand* Int8::operator-(const IOperand &rhs) const

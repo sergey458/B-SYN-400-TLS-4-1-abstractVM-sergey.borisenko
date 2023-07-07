@@ -28,7 +28,11 @@ eOperandType Float::getType() const
 
 IOperand* Float::operator+(const IOperand &rhs) const
 {
-    return NULL;
+    float rhsInt = std::stof(rhs.toString().c_str());
+    float sum = this->flt + rhsInt;
+
+    Float *_float = new Float(std::to_string(sum));
+    return _float;
 }
 
 IOperand* Float::operator-(const IOperand &rhs) const

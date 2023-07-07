@@ -28,7 +28,11 @@ eOperandType Double::getType() const
 
 IOperand* Double::operator+(const IOperand &rhs) const
 {
-    return NULL;
+    double rhsInt = std::stod(rhs.toString().c_str());
+    double sum = this->dbl + rhsInt;
+
+    Double *_double = new Double(std::to_string(sum));
+    return _double;
 }
 
 IOperand* Double::operator-(const IOperand &rhs) const

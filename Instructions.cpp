@@ -54,49 +54,23 @@ IOperand* Instructions::push(std::string operand)
 
 void Instructions::add(void)
 {
-    eOperandType Last = arithmetics[arithmetics.size() - 1]->getType();
-    eOperandType preLast = arithmetics[arithmetics.size() - 2]->getType();
-    std::string y = arithmetics[arithmetics.size() - 1]->toString();
-    std::string x = arithmetics[arithmetics.size() - 2]->toString();
-    char cSum = ' ';
-    short sSum = 0;
-    int iSum = 0;
-    float fSum = 0;
-    double dSum = 0;
-    std::string operand = "";
+    IOperand *Last = NULL;
+    IOperand *preLast = NULL;
+    IOperand *sum = NULL;
 
-    //if (Last > preLast)
-    //if (Last < preLast)
     if (arithmetics.size() >= 2) {
-        arithmetics.pop_back();
-        arithmetics.pop_back();
+        Last = arithmetics[arithmetics.size() - 1];
+        preLast = arithmetics[arithmetics.size() - 2];
+        if (Last->getType() >= preLast->getType())
+            sum = Last->operator+(*preLast);
+        if (Last->getType() < preLast->getType())
+            sum = preLast->operator+(*Last);
     }
-    if (Last == preLast) {
-        if (Last == _Int8) {
-            cSum = atoi(x.c_str()) + atoi(y.c_str());
-            operand = cSum;
-            operand = "int8("+ operand + ")";
-            arithmetics.push_back(push(operand));
-        }
-        if (Last == _Int16) {
-            sSum = atoi(x.c_str()) + atoi(y.c_str());
-            operand = "int16(" + std::to_string(sSum) + ")";
-            arithmetics.push_back(push(operand));
-        }
-        if (Last == _Int32) {
-            iSum = atoi(x.c_str()) + atoi(y.c_str());
-            operand = "int32(" + std::to_string(iSum) + ")";
-            arithmetics.push_back(push(operand));
-        }
-        if (Last == _Float) {
-            fSum = stof(x) + stof(y);
-            operand = "float(" + std::to_string(fSum) + ")";
-            arithmetics.push_back(push(operand));
-        }
-        if (Last == _Double) {
-            dSum = stod(x) + stod(y);
-            operand = "double(" + std::to_string(dSum) + ")";
-            arithmetics.push_back(push(operand));
-        }
+    if (arithmetics.size() >= 2) {
+        delete Last;
+        delete preLast;
+        arithmetics.pop_back();
+        arithmetics.pop_back();
+        arithmetics.push_back(sum);
     }
 }

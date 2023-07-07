@@ -29,7 +29,11 @@ eOperandType Int32::getType() const
 
 IOperand* Int32::operator+(const IOperand &rhs) const
 {
-    return NULL;
+    int rhsInt = atoi(rhs.toString().c_str());
+    int sum = this->nt + rhsInt;
+
+    Int32 *int32 = new Int32(std::to_string(sum));
+    return int32;
 }
 
 IOperand* Int32::operator-(const IOperand &rhs) const

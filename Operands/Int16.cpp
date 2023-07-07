@@ -28,7 +28,11 @@ eOperandType Int16::getType() const
 
 IOperand* Int16::operator+(const IOperand &rhs) const
 {
-    return NULL;
+    short rhsInt = atoi(rhs.toString().c_str());
+    short sum = this->shrt + rhsInt;
+
+    Int16 *int16 = new Int16(std::to_string(sum));
+    return int16;
 }
 
 IOperand* Int16::operator-(const IOperand &rhs) const

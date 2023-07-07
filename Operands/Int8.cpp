@@ -12,37 +12,37 @@ Int8::Int8()
 
 }
 
-std::string Int8::toString()
+std::string Int8::toString() const
 {
-
+    return "";
 }
 
-eOperandType Int8::getType()
+eOperandType Int8::getType() const
 {
-
+    return _Int8;
 }
 
-IOperand* Int8::operator+(const IOperand &rhs)
+IOperand* Int8::operator+(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Int8::operator-(const IOperand &rhs)
+IOperand* Int8::operator-(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Int8::operator*(const IOperand &rhs)
+IOperand* Int8::operator*(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Int8::operator/(const IOperand &rhs)
+IOperand* Int8::operator/(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Int8::operator%(const IOperand &rhs)
+IOperand* Int8::operator%(const IOperand &rhs) const
 {
-    
+    return NULL;
 }

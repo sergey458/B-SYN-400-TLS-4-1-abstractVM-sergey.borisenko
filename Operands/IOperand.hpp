@@ -11,11 +11,11 @@
 #include <string>
 
 enum eOperandType {
-    Int8,
-    Int16,
-    Int32,
-    Float,
-    Double
+    _Int8,
+    _Int16,
+    _Int32,
+    _Float,
+    _Double
 };
 
 class IOperand

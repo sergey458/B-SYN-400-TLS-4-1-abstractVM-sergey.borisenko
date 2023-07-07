@@ -12,37 +12,37 @@ Double::Double()
 
 }
 
-std::string Double::toString()
+std::string Double::toString() const
 {
-
+    return "";
 }
 
-eOperandType Double::getType()
+eOperandType Double::getType() const
 {
-
+    return _Double;
 }
 
-IOperand* Double::operator+(const IOperand &rhs)
+IOperand* Double::operator+(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Double::operator-(const IOperand &rhs)
+IOperand* Double::operator-(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Double::operator*(const IOperand &rhs)
+IOperand* Double::operator*(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Double::operator/(const IOperand &rhs)
+IOperand* Double::operator/(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Double::operator%(const IOperand &rhs)
+IOperand* Double::operator%(const IOperand &rhs) const
 {
-
+    return NULL;
 }

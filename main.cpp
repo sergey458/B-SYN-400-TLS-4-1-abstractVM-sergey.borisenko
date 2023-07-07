@@ -17,17 +17,44 @@ int execute_file(std::string path_file)
 {
     std::string content_file = "";
     std::string line_file = "";
-    Factory *facto = new Factory();
-    Parser parser(facto);
+    Factory *factory = new Factory();
+    Parser parser(factory);
+    //Parser parser;
 
     content_file = read_file(path_file);
     std::stringstream strstr(content_file);
     while (getline(strstr, line_file, '\n')) {
+        //std::cout << line_file << std::endl;
         if (parser.parse(line_file) == 84)
             return 84;
     }
-    //std::cout << content_file << std::endl;
-    delete facto;
+
+    // std::cout << "#" << std::endl;
+    // for (auto ir = parser.arithmetics.crbegin(); ir != parser.arithmetics.crend(); ++ir) {
+    //     std::cout << "#" << std::endl;
+    //     if (((IOperand *)*ir)->getType() == _Int8) {
+    //         std::cout << "#" << std::endl;
+    //         std::cout << "Int8" << std::endl;
+    //     }
+    //     std::cout << "#" << std::endl;
+    // }
+    // std::cout << "#" << std::endl;
+
+    for (int i = 0; i < parser.arithmetics.size(); i++) {
+        std::cout << i << std::endl;
+        if (parser.arithmetics[i]->getType() == _Int8)
+            std::cout << "Int8" << std::endl;
+        std::cout << i << std::endl;
+        if (parser.arithmetics[i]->getType() == _Int16)
+            std::cout << "Int16" << std::endl;
+        if (parser.arithmetics[i]->getType() == _Int32)
+            std::cout << "Int32" << std::endl;
+        if (parser.arithmetics[i]->getType() == _Float)
+            std::cout << "Float" << std::endl;
+        if (parser.arithmetics[i]->getType() == _Double)
+            std::cout << "Double" << std::endl;
+    }
+    delete factory;
     return 0;
 }
 

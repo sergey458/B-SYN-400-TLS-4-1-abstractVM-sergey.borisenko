@@ -12,37 +12,37 @@ Int32::Int32()
 
 }
 
-std::string Int32::toString()
+std::string Int32::toString() const
 {
-
+    return "";
 }
 
-eOperandType Int32::getType()
+eOperandType Int32::getType() const
 {
-
+    return _Int32;
 }
 
-IOperand* Int32::operator+(const IOperand &rhs)
+IOperand* Int32::operator+(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Int32::operator-(const IOperand &rhs)
+IOperand* Int32::operator-(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Int32::operator*(const IOperand &rhs)
+IOperand* Int32::operator*(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Int32::operator/(const IOperand &rhs)
+IOperand* Int32::operator/(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Int32::operator%(const IOperand &rhs)
+IOperand* Int32::operator%(const IOperand &rhs) const
 {
-    
+    return NULL;
 }

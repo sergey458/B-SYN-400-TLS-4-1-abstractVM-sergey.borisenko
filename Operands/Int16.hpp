@@ -13,13 +13,13 @@
 class Int16 : public IOperand {
     public:
         Int16();
-        std::string toString();
-        eOperandType getType();
-        IOperand* operator+(const IOperand &rhs);
-        IOperand* operator-(const IOperand &rhs);
-        IOperand* operator*(const IOperand &rhs);
-        IOperand* operator/(const IOperand &rhs);
-        IOperand* operator%(const IOperand &rhs);
+        virtual std::string toString() const override;
+        virtual eOperandType getType() const override;
+        virtual IOperand* operator+(const IOperand &rhs) const override;
+        virtual IOperand* operator-(const IOperand &rhs) const override;
+        virtual IOperand* operator*(const IOperand &rhs) const override;
+        virtual IOperand* operator/(const IOperand &rhs) const override;
+        virtual IOperand* operator%(const IOperand &rhs) const override;
 };
 
 #endif

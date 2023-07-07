@@ -20,6 +20,7 @@ class Parser {
     public:
         Parser(Factory *facto);
         int parse(std::string str);
+        std::vector<IOperand*> arithmetics;
 };
 
 #endif

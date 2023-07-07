@@ -12,37 +12,37 @@ Float::Float()
 
 }
 
-std::string Float::toString()
+std::string Float::toString() const
 {
-
+    return "";
 }
 
-eOperandType Float::getType()
+eOperandType Float::getType() const
 {
-
+    return _Float;
 }
 
-IOperand* Float::operator+(const IOperand &rhs)
+IOperand* Float::operator+(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Float::operator-(const IOperand &rhs)
+IOperand* Float::operator-(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Float::operator*(const IOperand &rhs)
+IOperand* Float::operator*(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Float::operator/(const IOperand &rhs)
+IOperand* Float::operator/(const IOperand &rhs) const
 {
-
+    return NULL;
 }
 
-IOperand* Float::operator%(const IOperand &rhs)
+IOperand* Float::operator%(const IOperand &rhs) const
 {
-    
+    return NULL;
 }

@@ -138,6 +138,26 @@ void Instructions::div(void)
     }
 }
 
+void Instructions::mod(void)
+{
+    IOperand *Last = NULL;
+    IOperand *preLast = NULL;
+    IOperand *mod = NULL;
+
+    if (arithmetics.size() >= 2) {
+        Last = arithmetics[arithmetics.size() - 1];
+        preLast = arithmetics[arithmetics.size() - 2];
+        mod = preLast->operator-(*Last);
+    }
+    if (arithmetics.size() >= 2) {
+        delete Last;
+        delete preLast;
+        arithmetics.pop_back();
+        arithmetics.pop_back();
+        arithmetics.push_back(mod);
+    }
+}
+
 void Instructions::dump(void)
 {
     for (int i = arithmetics.size() - 1; i >= 0; i--)

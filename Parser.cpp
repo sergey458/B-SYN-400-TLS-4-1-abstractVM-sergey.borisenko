@@ -33,6 +33,8 @@ int Parser::parse(std::string str)
         mul();
     if (str == "div")
         div();
+    if (str == "mod")
+        mod();
     if (str == "dump")
         dump();
 

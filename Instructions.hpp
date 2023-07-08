@@ -22,6 +22,7 @@ class Instructions {
         void sub(void);
         void mul(void);
         void div(void);
+        void mod(void);
         void dump(void);
         std::string determine_number(std::string operand);
         std::vector<IOperand*> arithmetics;

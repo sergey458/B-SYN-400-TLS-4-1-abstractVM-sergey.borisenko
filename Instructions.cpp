@@ -99,22 +99,42 @@ void Instructions::mul(void)
 {
     IOperand *Last = NULL;
     IOperand *preLast = NULL;
-    IOperand *sum = NULL;
+    IOperand *prod = NULL;
 
     if (arithmetics.size() >= 2) {
         Last = arithmetics[arithmetics.size() - 1];
         preLast = arithmetics[arithmetics.size() - 2];
         if (Last->getType() >= preLast->getType())
-            sum = Last->operator*(*preLast);
+            prod = Last->operator*(*preLast);
         if (Last->getType() < preLast->getType())
-            sum = preLast->operator*(*Last);
+            prod = preLast->operator*(*Last);
     }
     if (arithmetics.size() >= 2) {
         delete Last;
         delete preLast;
         arithmetics.pop_back();
         arithmetics.pop_back();
-        arithmetics.push_back(sum);
+        arithmetics.push_back(prod);
+    }
+}
+
+void Instructions::div(void)
+{
+    IOperand *Last = NULL;
+    IOperand *preLast = NULL;
+    IOperand *div = NULL;
+
+    if (arithmetics.size() >= 2) {
+        Last = arithmetics[arithmetics.size() - 1];
+        preLast = arithmetics[arithmetics.size() - 2];
+        div = preLast->operator-(*Last);
+    }
+    if (arithmetics.size() >= 2) {
+        delete Last;
+        delete preLast;
+        arithmetics.pop_back();
+        arithmetics.pop_back();
+        arithmetics.push_back(div);
     }
 }
 

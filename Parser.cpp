@@ -10,16 +10,11 @@
 #include "Operands/IOperand.hpp"
 
 #include <iostream>
+#include <iomanip>
 
 Parser::Parser(Factory *facto) : Instructions(facto)
 {
     factory = facto;
-}
-
-void Parser::print_result(void)
-{
-    //std::cout << "add: " << std::endl;
-    std::cout << arithmetics[arithmetics.size() - 1]->toString() << std::endl;
 }
 
 int Parser::parse(std::string str)
@@ -30,10 +25,12 @@ int Parser::parse(std::string str)
     bool createOperand = false;
     IOperand *operand = NULL;
 
-    if (str == "add") {
+    if (str == "add")
         add();
-        print_result();
-    }
+    if (str == "sub")
+        sub();
+    if (str == "dump")
+        dump();
 
     while (getline(strstr, word, ' ')) {
         if (counter == 1 && createOperand == true) {

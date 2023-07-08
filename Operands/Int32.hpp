@@ -13,6 +13,7 @@
 class Int32 : public IOperand {
     private:
         int nt;
+        eOperandType type;
     public:
         Int32(const std::string& value);
         virtual std::string toString() const override;

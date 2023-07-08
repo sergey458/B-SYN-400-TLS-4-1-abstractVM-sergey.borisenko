@@ -13,6 +13,7 @@
 class Int8 : public IOperand {
     private:
         char chr;
+        eOperandType type;
     public:
         Int8(const std::string& value);
         virtual std::string toString() const override;

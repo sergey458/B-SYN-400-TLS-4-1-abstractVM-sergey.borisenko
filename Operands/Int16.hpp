@@ -13,6 +13,7 @@
 class Int16 : public IOperand {
     private:
         short shrt;
+        eOperandType type;
     public:
         Int16(const std::string& value);
         virtual std::string toString() const override;

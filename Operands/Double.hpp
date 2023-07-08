@@ -13,6 +13,7 @@
 class Double : public IOperand {
     private:
         double dbl;
+        eOperandType type;
     public:
         Double(const std::string& value);
         virtual std::string toString() const override;

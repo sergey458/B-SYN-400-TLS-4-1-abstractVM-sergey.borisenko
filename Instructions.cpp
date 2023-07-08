@@ -74,3 +74,29 @@ void Instructions::add(void)
         arithmetics.push_back(sum);
     }
 }
+
+void Instructions::sub(void)
+{
+    IOperand *Last = NULL;
+    IOperand *preLast = NULL;
+    IOperand *diff = NULL;
+
+    if (arithmetics.size() >= 2) {
+        Last = arithmetics[arithmetics.size() - 1];
+        preLast = arithmetics[arithmetics.size() - 2];
+        diff = preLast->operator-(*Last);
+    }
+    if (arithmetics.size() >= 2) {
+        delete Last;
+        delete preLast;
+        arithmetics.pop_back();
+        arithmetics.pop_back();
+        arithmetics.push_back(diff);
+    }
+}
+
+void Instructions::dump(void)
+{
+    for (int i = arithmetics.size() - 1; i >= 0; i--)
+        std::cout << arithmetics[i]->toString() << std::endl;
+}

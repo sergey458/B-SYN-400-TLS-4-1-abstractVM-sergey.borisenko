@@ -15,7 +15,7 @@
 
 Factory::Factory()
 {
-
+    int nbOperands = 0;
 }
 
 IOperand* createInt8(const std::string& value)

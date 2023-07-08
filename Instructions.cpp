@@ -52,30 +52,39 @@ IOperand* Instructions::push(std::string operand)
     return NULL;
 }
 
-void Instructions::add(void)
+void Instructions::add_mul(std::string instruction)
 {
     IOperand *Last = NULL;
     IOperand *preLast = NULL;
-    IOperand *sum = NULL;
+    IOperand *sum_prod = NULL;
+
 
     if (arithmetics.size() >= 2) {
         Last = arithmetics[arithmetics.size() - 1];
         preLast = arithmetics[arithmetics.size() - 2];
+    }
+    if (arithmetics.size() >= 2 && instruction == "add") {
         if (Last->getType() >= preLast->getType())
-            sum = Last->operator+(*preLast);
+            sum_prod = Last->operator+(*preLast);
         if (Last->getType() < preLast->getType())
-            sum = preLast->operator+(*Last);
+            sum_prod = preLast->operator+(*Last);
+    }
+    if (arithmetics.size() >= 2 && instruction == "mul") {
+        if (Last->getType() >= preLast->getType())
+            sum_prod = Last->operator*(*preLast);
+        if (Last->getType() < preLast->getType())
+            sum_prod = preLast->operator*(*Last);
     }
     if (arithmetics.size() >= 2) {
         delete Last;
         delete preLast;
         arithmetics.pop_back();
         arithmetics.pop_back();
-        arithmetics.push_back(sum);
+        arithmetics.push_back(sum_prod);
     }
 }
 
-void Instructions::sub(void)
+void Instructions::sub_div_mod(std::string instruction)
 {
     IOperand *Last = NULL;
     IOperand *preLast = NULL;
@@ -84,77 +93,19 @@ void Instructions::sub(void)
     if (arithmetics.size() >= 2) {
         Last = arithmetics[arithmetics.size() - 1];
         preLast = arithmetics[arithmetics.size() - 2];
-        diff = preLast->operator-(*Last);
     }
+    if (arithmetics.size() >= 2 && instruction == "sub")
+        diff = preLast->operator-(*Last);
+    if (arithmetics.size() >= 2 && instruction == "div")
+        diff = preLast->operator/(*Last);
+    if (arithmetics.size() >= 2 && instruction == "mod")
+        diff = preLast->operator%(*Last);
     if (arithmetics.size() >= 2) {
         delete Last;
         delete preLast;
         arithmetics.pop_back();
         arithmetics.pop_back();
         arithmetics.push_back(diff);
-    }
-}
-
-void Instructions::mul(void)
-{
-    IOperand *Last = NULL;
-    IOperand *preLast = NULL;
-    IOperand *prod = NULL;
-
-    if (arithmetics.size() >= 2) {
-        Last = arithmetics[arithmetics.size() - 1];
-        preLast = arithmetics[arithmetics.size() - 2];
-        if (Last->getType() >= preLast->getType())
-            prod = Last->operator*(*preLast);
-        if (Last->getType() < preLast->getType())
-            prod = preLast->operator*(*Last);
-    }
-    if (arithmetics.size() >= 2) {
-        delete Last;
-        delete preLast;
-        arithmetics.pop_back();
-        arithmetics.pop_back();
-        arithmetics.push_back(prod);
-    }
-}
-
-void Instructions::div(void)
-{
-    IOperand *Last = NULL;
-    IOperand *preLast = NULL;
-    IOperand *div = NULL;
-
-    if (arithmetics.size() >= 2) {
-        Last = arithmetics[arithmetics.size() - 1];
-        preLast = arithmetics[arithmetics.size() - 2];
-        div = preLast->operator-(*Last);
-    }
-    if (arithmetics.size() >= 2) {
-        delete Last;
-        delete preLast;
-        arithmetics.pop_back();
-        arithmetics.pop_back();
-        arithmetics.push_back(div);
-    }
-}
-
-void Instructions::mod(void)
-{
-    IOperand *Last = NULL;
-    IOperand *preLast = NULL;
-    IOperand *mod = NULL;
-
-    if (arithmetics.size() >= 2) {
-        Last = arithmetics[arithmetics.size() - 1];
-        preLast = arithmetics[arithmetics.size() - 2];
-        mod = preLast->operator-(*Last);
-    }
-    if (arithmetics.size() >= 2) {
-        delete Last;
-        delete preLast;
-        arithmetics.pop_back();
-        arithmetics.pop_back();
-        arithmetics.push_back(mod);
     }
 }
 

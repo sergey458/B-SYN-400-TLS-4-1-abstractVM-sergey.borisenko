@@ -26,15 +26,15 @@ int Parser::parse(std::string str)
     IOperand *operand = NULL;
 
     if (str == "add")
-        add();
+        add_mul("add");
     if (str == "sub")
-        sub();
+        sub_div_mod("sub");
     if (str == "mul")
-        mul();
+        add_mul("mul");
     if (str == "div")
-        div();
+        sub_div_mod("div");
     if (str == "mod")
-        mod();
+        sub_div_mod("mod");
     if (str == "dump")
         dump();
 

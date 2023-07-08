@@ -20,6 +20,7 @@ class Instructions {
         IOperand* push(std::string word);
         void add(void);
         void sub(void);
+        void mul(void);
         void dump(void);
         std::string determine_number(std::string operand);
         std::vector<IOperand*> arithmetics;

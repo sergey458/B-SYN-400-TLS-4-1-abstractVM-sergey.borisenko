@@ -37,11 +37,16 @@ eOperandType Float::getType() const
 
 IOperand* Float::operator+(const IOperand &rhs) const
 {
-    float rhsInt = std::stof(rhs.toString().c_str());
-    float sum = this->flt + rhsInt;
+    float rhsFlt = std::stof(rhs.toString().c_str());
+    float sum = this->flt + rhsFlt;
+    std::ostringstream oss;
+    std::string value = "";
+    oss << std::setprecision(7) << sum;
+    value = oss.str();
 
-    Float *_float = new Float(std::to_string(sum));
-    return _float;
+    Factory facto;
+    IOperand *operand = facto.createOperand(_Float, value);
+    return operand;
 }
 
 IOperand* Float::operator-(const IOperand &rhs) const
@@ -105,7 +110,16 @@ IOperand* Float::operator-(const IOperand &rhs) const
 
 IOperand* Float::operator*(const IOperand &rhs) const
 {
-    return NULL;
+    float rhsFlt = std::stof(rhs.toString().c_str());
+    float prod = this->flt * rhsFlt;
+    std::ostringstream oss;
+    std::string value = "";
+    oss << std::setprecision(7) << prod;
+    value = oss.str();
+
+    Factory facto;
+    IOperand *operand = facto.createOperand(_Float, value);
+    return operand;
 }
 
 IOperand* Float::operator/(const IOperand &rhs) const

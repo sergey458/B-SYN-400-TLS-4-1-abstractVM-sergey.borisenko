@@ -30,11 +30,12 @@ eOperandType Int8::getType() const
 
 IOperand* Int8::operator+(const IOperand &rhs) const
 {
-    char rhsInt = atoi(rhs.toString().c_str());
-    char sum = this->chr + rhsInt;
+    char rhsInt8 = atoi(rhs.toString().c_str());
+    char sum = this->chr + rhsInt8;
 
-    Int8 *int8 = new Int8(std::to_string(sum));
-    return int8;
+    Factory facto;
+    IOperand *operand = facto.createOperand(_Int8, std::to_string(sum));
+    return operand;
 }
 
 IOperand* Int8::operator-(const IOperand &rhs) const
@@ -94,7 +95,12 @@ IOperand* Int8::operator-(const IOperand &rhs) const
 
 IOperand* Int8::operator*(const IOperand &rhs) const
 {
-    return NULL;
+    char rhsInt8 = atoi(rhs.toString().c_str());
+    char prod = this->chr * rhsInt8;
+
+    Factory facto;
+    IOperand *operand = facto.createOperand(_Int8, std::to_string(prod));
+    return operand;
 }
 
 IOperand* Int8::operator/(const IOperand &rhs) const

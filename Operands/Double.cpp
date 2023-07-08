@@ -40,9 +40,13 @@ IOperand* Double::operator+(const IOperand &rhs) const
 {
     double rhsDbl = std::stod(rhs.toString().c_str());
     double sum = this->dbl + rhsDbl;
+    std::ostringstream oss;
+    std::string value = "";
+    oss << std::setprecision(15) << sum;
+    value = oss.str();
 
     Factory facto;
-    IOperand *operand = facto.createOperand(_Double, std::to_string(sum));
+    IOperand *operand = facto.createOperand(_Double, value);
     return operand;
 }
 
@@ -107,7 +111,16 @@ IOperand* Double::operator-(const IOperand &rhs) const
 
 IOperand* Double::operator*(const IOperand &rhs) const
 {
-    return NULL;
+    double rhsDbl = std::stod(rhs.toString().c_str());
+    double prod = this->dbl * rhsDbl;
+    std::ostringstream oss;
+    std::string value = "";
+    oss << std::setprecision(15) << prod;
+    value = oss.str();
+
+    Factory facto;
+    IOperand *operand = facto.createOperand(_Double, value);
+    return operand;
 }
 
 IOperand* Double::operator/(const IOperand &rhs) const

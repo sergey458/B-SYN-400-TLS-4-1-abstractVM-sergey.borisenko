@@ -30,11 +30,12 @@ eOperandType Int16::getType() const
 
 IOperand* Int16::operator+(const IOperand &rhs) const
 {
-    short rhsInt = atoi(rhs.toString().c_str());
-    short sum = this->shrt + rhsInt;
+    short rhsInt16 = atoi(rhs.toString().c_str());
+    short sum = this->shrt + rhsInt16;
 
-    Int16 *int16 = new Int16(std::to_string(sum));
-    return int16;
+    Factory facto;
+    IOperand *operand = facto.createOperand(_Int16, std::to_string(sum));
+    return operand;
 }
 
 IOperand* Int16::operator-(const IOperand &rhs) const
@@ -94,7 +95,12 @@ IOperand* Int16::operator-(const IOperand &rhs) const
 
 IOperand* Int16::operator*(const IOperand &rhs) const
 {
-    return NULL;
+    short rhsInt16 = atoi(rhs.toString().c_str());
+    short prod = this->shrt * rhsInt16;
+
+    Factory facto;
+    IOperand *operand = facto.createOperand(_Int16, std::to_string(prod));
+    return operand;
 }
 
 IOperand* Int16::operator/(const IOperand &rhs) const

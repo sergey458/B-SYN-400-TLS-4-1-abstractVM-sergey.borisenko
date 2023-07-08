@@ -31,11 +31,12 @@ eOperandType Int32::getType() const
 
 IOperand* Int32::operator+(const IOperand &rhs) const
 {
-    int rhsInt = atoi(rhs.toString().c_str());
-    int sum = this->nt + rhsInt;
+    int rhsInt32 = atoi(rhs.toString().c_str());
+    int sum = this->nt + rhsInt32;
 
-    Int32 *int32 = new Int32(std::to_string(sum));
-    return int32;
+    Factory facto;
+    IOperand *operand = facto.createOperand(_Int32, std::to_string(sum));
+    return operand;
 }
 
 IOperand* Int32::operator-(const IOperand &rhs) const
@@ -95,7 +96,12 @@ IOperand* Int32::operator-(const IOperand &rhs) const
 
 IOperand* Int32::operator*(const IOperand &rhs) const
 {
-    return NULL;
+    int rhsInt32 = atoi(rhs.toString().c_str());
+    int prod = this->nt * rhsInt32;
+
+    Factory facto;
+    IOperand *operand = facto.createOperand(_Int32, std::to_string(prod));
+    return operand;
 }
 
 IOperand* Int32::operator/(const IOperand &rhs) const

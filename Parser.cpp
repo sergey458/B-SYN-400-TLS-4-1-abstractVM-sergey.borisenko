@@ -12,9 +12,10 @@
 #include <iostream>
 #include <iomanip>
 
-Parser::Parser(Factory *facto) : Instructions(facto)
+Parser::Parser(Factory *facto, error_handling *error) : Instructions(facto)
 {
     factory = facto;
+    _error = error;
 }
 
 int Parser::parse(std::string str, error_handling *error)
@@ -32,31 +33,31 @@ int Parser::parse(std::string str, error_handling *error)
     if (isComment(str) == true)
         is1InstructionExecuted = true;
     if (str == "pop")
-        pop();
+        return pop();
     if (str == "clear")
-        clear();
+        return clear();
     if (str == "dup")
-        dup();
+        return dup();
     if (str == "swap")
-        swap();
+        return swap();
     if (str == "dump")
-        dump();
+        return dump();
 
     if (str == "add")
-        add_mul("add");
+        return add_mul("add");
     if (str == "sub")
-        sub_div_mod("sub");
+        return sub_div_mod("sub");
     if (str == "mul")
-        add_mul("mul");
+        return add_mul("mul");
     if (str == "div")
-        sub_div_mod("div");
+        return sub_div_mod("div");
     if (str == "mod")
-        sub_div_mod("mod");
+        return sub_div_mod("mod");
 
     if (str == "print")
-        print();
+        return print();
     if (str == "exit")
-        exit();
+        return exit();
 
     while (getline(strstr, word, ' ')) {
         if (counter == 1 && createOperand == true) {
@@ -66,13 +67,13 @@ int Parser::parse(std::string str, error_handling *error)
             arithmetics.push_back(operand);
         }
         if (counter == 1 && isAssertInst == true) {
-            assert();
+            return assert();
         }
         if (counter == 1 && isLoadInst == true) {
-            load();
+            return load();
         }
         if (counter == 1 && isStoreInst == true) {
-            store();
+            return store();
         }
         if (counter == 0 && word == "push")
             createOperand = true;

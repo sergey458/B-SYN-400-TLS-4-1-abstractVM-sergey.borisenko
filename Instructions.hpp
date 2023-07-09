@@ -10,28 +10,30 @@
 
 #include "Operands/IOperand.hpp"
 #include "Factory.hpp"
+#include "error_handling.hpp"
 #include <string>
 
 class Instructions {
     protected:
         Factory *factory;
+        error_handling *_error;
         bool is1InstructionExecuted;
     public:
         Instructions(Factory *factory);
         bool isComment(std::string str);
         IOperand* push(std::string word);
-        void pop(void);
-        void clear(void);
-        void dup(void);
-        void swap(void);
-        void dump(void);
-        void assert(void);
-        void add_mul(std::string instruction);
-        void sub_div_mod(std::string instruction);
-        void load(void);
-        void store(void);
-        void print(void);
-        void exit(void);
+        int pop(void);
+        int clear(void);
+        int dup(void);
+        int swap(void);
+        int dump(void);
+        int assert(void);
+        int add_mul(std::string instruction);
+        int sub_div_mod(std::string instruction);
+        int load(void);
+        int store(void);
+        int print(void);
+        int exit(void);
         std::string determine_number(std::string operand);
         std::vector<IOperand*> arithmetics;
 };

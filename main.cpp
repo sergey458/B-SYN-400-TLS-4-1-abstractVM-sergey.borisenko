@@ -19,7 +19,7 @@ int execute_file(std::string path_file, error_handling *error)
     std::string content_file = "";
     std::string line_file = "";
     Factory *factory = new Factory();
-    Parser parser(factory);
+    Parser parser(factory, error);
 
     content_file = read_file(path_file);
     std::stringstream strstr(content_file);

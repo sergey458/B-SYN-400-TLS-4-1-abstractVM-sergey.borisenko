@@ -31,5 +31,22 @@ int error_handling::check_args(int argc, char **argv)
 
 int error_handling::print_error_message(errorType errorT)
 {
+    if (errorT == divisionByZero)
+        std::cout << "Division by zero" <<std::endl;
     return 84;
+}
+
+int error_handling::check_if_IOperand_equal_zero(IOperand *operand)
+{
+    if (operand->getType() == _Int8 && atoi(operand->toString().c_str()) == 0)
+        print_error_message(divisionByZero);
+    if (operand->getType() == _Int16 && atoi(operand->toString().c_str()) == 0)
+        print_error_message(divisionByZero);
+    if (operand->getType() == _Int32 && atoi(operand->toString().c_str()) == 0)
+        print_error_message(divisionByZero);
+    if (operand->getType() == _Float && std::stof(operand->toString().c_str()) == 0)
+        print_error_message(divisionByZero);
+    if (operand->getType() == _Double && std::stod(operand->toString().c_str()) == 0)
+        print_error_message(divisionByZero);
+    return 0;
 }

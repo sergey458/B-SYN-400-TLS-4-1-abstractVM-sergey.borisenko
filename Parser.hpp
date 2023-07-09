@@ -10,14 +10,14 @@
 
 #include "Factory.hpp"
 #include "Instructions.hpp"
+#include "error_handling.hpp"
 #include <string>
 #include <sstream>
 
 class Parser : public Instructions {
     public:
         Parser(Factory *facto);
-        int parse(std::string str);
-        void print_result(void);
+        int parse(std::string str, error_handling *error);
 };
 
 #endif

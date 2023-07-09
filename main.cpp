@@ -8,12 +8,13 @@
 #include "Factory.hpp"
 #include "Parser.hpp"
 #include "myLib/myLib.hpp"
+#include "error_handling.hpp"
 
 #include <sstream>
 #include <string>
 #include <iostream>
 
-int execute_file(std::string path_file)
+int execute_file(std::string path_file, error_handling *error)
 {
     std::string content_file = "";
     std::string line_file = "";
@@ -23,60 +24,15 @@ int execute_file(std::string path_file)
     content_file = read_file(path_file);
     std::stringstream strstr(content_file);
     while (getline(strstr, line_file, '\n')) {
-        
-
-        // for (int i = 0; i < ((Instructions)parser).arithmetics.size(); i++) {
-        //     if (parser.arithmetics[i]->getType() == _Int8)
-        //         std::cout << "Int8 " << parser.arithmetics[i]->toString() << std::endl;
-        //     if (parser.arithmetics[i]->getType() == _Int16)
-        //         std::cout << "Int16 " << parser.arithmetics[i]->toString() << std::endl;
-        //     if (parser.arithmetics[i]->getType() == _Int32)
-        //         std::cout << "Int32 " << parser.arithmetics[i]->toString() << std::endl;
-        //     if (parser.arithmetics[i]->getType() == _Float)
-        //         std::cout << "Float " << parser.arithmetics[i]->toString() << std::endl;
-        //     if (parser.arithmetics[i]->getType() == _Double)
-        //         std::cout << "Double " << parser.arithmetics[i]->toString() << std::endl;
-        // }
-        // std::cout << "###############" << std::endl;
-
-
-        if (parser.parse(line_file) == 84)
+        if (parser.parse(line_file, error) == 84)
             return 84;
     }
 
-    // std::cout << "#" << std::endl;
-    // for (auto ir = parser.arithmetics.crbegin(); ir != parser.arithmetics.crend(); ++ir) {
-    //     std::cout << "#" << std::endl;
-    //     if (((IOperand *)*ir)->getType() == _Int8) {
-    //         std::cout << "#" << std::endl;
-    //         std::cout << "Int8" << std::endl;
-    //     }
-    //     std::cout << "#" << std::endl;
-    // }
-    // std::cout << "#" << std::endl;
-
-    // for (int i = 0; i < ((Instructions)parser).arithmetics.size(); i++) {
-    //     if (parser.arithmetics[i]->getType() == _Int8) {
-    //         std::cout << "Int8 " << parser.arithmetics[i]->toString() << std::endl;
-    //     }
-    //     if (parser.arithmetics[i]->getType() == _Int16) {
-    //         std::cout << "Int16 " << parser.arithmetics[i]->toString() << std::endl;
-    //     }
-    //     if (parser.arithmetics[i]->getType() == _Int32) {
-    //         std::cout << "Int32 " << parser.arithmetics[i]->toString() << std::endl;
-    //     }
-    //     if (parser.arithmetics[i]->getType() == _Float) {
-    //         std::cout << "Float " << parser.arithmetics[i]->toString() << std::endl;
-    //     }
-    //     if (parser.arithmetics[i]->getType() == _Double) {
-    //         std::cout << "Double " << parser.arithmetics[i]->toString() << std::endl;
-    //     }
-    // }
     delete factory;
     return 0;
 }
 
-int execute_inputs()
+int execute_inputs(error_handling *error)
 {
     std::string line = "";
 
@@ -89,12 +45,17 @@ int execute_inputs()
 int main(int argc, char** argv)
 {
     std::string path_file = "";
+    error_handling *error = new error_handling();
+
+    if (error->check_args(argc, argv) == 84)
+        return 84;
 
     if (argc == 1)
-        return execute_inputs();
+        return execute_inputs(error);
     if (argc == 2) {
         path_file = argv[1];
-        return execute_file(path_file);
+        return execute_file(path_file, error);
     }
+    delete error;
     return 0;
 }

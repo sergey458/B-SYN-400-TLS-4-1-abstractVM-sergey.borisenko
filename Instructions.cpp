@@ -13,6 +13,22 @@
 Instructions::Instructions(Factory *facto)
 {
     factory = facto;
+    is1InstructionExecuted = false;
+}
+
+bool Instructions::isComment(std::string str)
+{
+    int i = 0;
+    bool isCommentFinded = false;
+
+    while (str[i] != '\0' || isCommentFinded == false) {
+        if (str[i] == ';')
+            return true;
+        if (str[i] != ' ' && str[i] != ';' && str[i] != '\n')
+            return false;
+        i += 1;
+    }
+    return true;
 }
 
 std::string Instructions::determine_number(std::string word)
@@ -37,6 +53,7 @@ IOperand* Instructions::push(std::string operand)
 {
     std::string number = determine_number(operand);
 
+    is1InstructionExecuted = true;
     if (isStringNumber(number) == true) {
         if (operand.substr(0, 4) == "int8")
             return factory->createOperand(_Int8, number);
@@ -50,6 +67,38 @@ IOperand* Instructions::push(std::string operand)
             return factory->createOperand(_Double, number);
     }
     return NULL;
+}
+
+void Instructions::pop(void)
+{
+    is1InstructionExecuted = true;
+}
+
+void Instructions::clear(void)
+{
+    is1InstructionExecuted = true;
+}
+
+void Instructions::dup(void)
+{
+    is1InstructionExecuted = true;
+}
+
+void Instructions::swap(void)
+{
+    is1InstructionExecuted = true;
+}
+
+void Instructions::dump(void)
+{
+    for (int i = arithmetics.size() - 1; i >= 0; i--)
+        std::cout << arithmetics[i]->toString() << std::endl;
+    is1InstructionExecuted = true;
+}
+
+void Instructions::assert(void)
+{
+    is1InstructionExecuted = true;
 }
 
 void Instructions::add_mul(std::string instruction)
@@ -82,6 +131,7 @@ void Instructions::add_mul(std::string instruction)
         arithmetics.pop_back();
         arithmetics.push_back(sum_prod);
     }
+    is1InstructionExecuted = true;
 }
 
 void Instructions::sub_div_mod(std::string instruction)
@@ -107,10 +157,25 @@ void Instructions::sub_div_mod(std::string instruction)
         arithmetics.pop_back();
         arithmetics.push_back(diff);
     }
+    is1InstructionExecuted = true;
 }
 
-void Instructions::dump(void)
+void Instructions::load(void)
 {
-    for (int i = arithmetics.size() - 1; i >= 0; i--)
-        std::cout << arithmetics[i]->toString() << std::endl;
+    is1InstructionExecuted = true;
+}
+
+void Instructions::store(void)
+{
+    is1InstructionExecuted = true;
+}
+
+void Instructions::print(void)
+{
+    is1InstructionExecuted = true;
+}
+
+void Instructions::exit(void)
+{
+    is1InstructionExecuted = true;
 }

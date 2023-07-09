@@ -15,15 +15,23 @@
 class Instructions {
     protected:
         Factory *factory;
+        bool is1InstructionExecuted;
     public:
         Instructions(Factory *factory);
+        bool isComment(std::string str);
         IOperand* push(std::string word);
+        void pop(void);
+        void clear(void);
+        void dup(void);
+        void swap(void);
+        void dump(void);
+        void assert(void);
         void add_mul(std::string instruction);
         void sub_div_mod(std::string instruction);
-        //void mul(void);
-        // void div(void);
-        // void mod(void);
-        void dump(void);
+        void load(void);
+        void store(void);
+        void print(void);
+        void exit(void);
         std::string determine_number(std::string operand);
         std::vector<IOperand*> arithmetics;
 };

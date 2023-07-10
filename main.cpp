@@ -22,16 +22,14 @@ int delete_pointers_and_return(error_handling *error, Factory *factory, int retV
     return retVal;
 }
 
-int execute_file(std::string path_file, error_handling *error)
+int execute_instructions(error_handling *error, std::string content_file)
 {
-    std::string content_file = "";
     std::string line_file = "";
     int nbLine = 1;
     Factory *factory = new Factory();
     Parser parser(factory, error);
-
-    content_file = read_file(path_file);
     std::stringstream strstr(content_file);
+
     while (getline(strstr, line_file, '\n')) {
         if (parser.parse(line_file, nbLine, error) == 84)
             return delete_pointers_and_return(error, factory, 84);
@@ -42,14 +40,25 @@ int execute_file(std::string path_file, error_handling *error)
     return 0;
 }
 
+int execute_file(std::string path_file, error_handling *error)
+{
+    std::string content_file = "";
+    
+    content_file = read_file(path_file);
+    return execute_instructions(error, content_file);
+}
+
 int execute_inputs(error_handling *error)
 {
     std::string line = "";
+    std::string instructions = "";
 
     while (getline(std::cin, line)) {
-        std::cout << line << std::endl;
+        if (line == ";;")
+            break;
+        instructions += line + "\n";
     }
-    return 0;
+    return execute_instructions(error, instructions);
 }
 
 int main(int argc, char** argv)

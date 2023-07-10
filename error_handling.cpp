@@ -43,14 +43,14 @@ int error_handling::print_error_message(errorType errorT, int nbLine, std::strin
 int error_handling::check_if_IOperand_equal_zero(IOperand *operand, int nbLine, std::string line)
 {
     if (operand->getType() == _Int8 && atoi(operand->toString().c_str()) == 0)
-        print_error_message(divisionByZero, nbLine, line);
+        return print_error_message(divisionByZero, nbLine, line);
     if (operand->getType() == _Int16 && atoi(operand->toString().c_str()) == 0)
-        print_error_message(divisionByZero, nbLine, line);
+        return print_error_message(divisionByZero, nbLine, line);
     if (operand->getType() == _Int32 && atoi(operand->toString().c_str()) == 0)
-        print_error_message(divisionByZero, nbLine, line);
+        return print_error_message(divisionByZero, nbLine, line);
     if (operand->getType() == _Float && std::stof(operand->toString().c_str()) == 0)
-        print_error_message(divisionByZero, nbLine, line);
+        return print_error_message(divisionByZero, nbLine, line);
     if (operand->getType() == _Double && std::stod(operand->toString().c_str()) == 0)
-        print_error_message(divisionByZero, nbLine, line);
+        return print_error_message(divisionByZero, nbLine, line);
     return 0;
 }

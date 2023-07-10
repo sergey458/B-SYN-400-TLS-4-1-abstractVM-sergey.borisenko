@@ -14,15 +14,16 @@
 
 enum errorType {
     unknownInstruction,
-    divisionByZero
+    divisionByZero,
+    invalidInstruction
 };
 
 class error_handling {
     public:
         error_handling();
         int check_args(int argc, char **argv);
-        int print_error_message(errorType errorT);
-        int check_if_IOperand_equal_zero(IOperand *operand);
+        int print_error_message(errorType errorT, int nbLine, std::string line = "");
+        int check_if_IOperand_equal_zero(IOperand *operand, int nbLine, std::string line = "");
 };
 
 #endif

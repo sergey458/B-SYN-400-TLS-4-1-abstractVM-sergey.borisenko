@@ -18,20 +18,21 @@ Parser::Parser(Factory *facto, error_handling *error) : Instructions(facto)
     _error = error;
 }
 
-int Parser::parse(std::string str, error_handling *error)
+int Parser::parse(std::string str, int nbLine, error_handling *error)
 {
     std::stringstream strstr(str);
     std::string word = "";
     int counter = 0;
-    bool createOperand = false;
+    bool isPushInst = false;
     bool isAssertInst = false;
     bool isLoadInst= false;
     bool isStoreInst = false;
     IOperand *operand = NULL;
+    _nbLine = nbLine;
 
 
     if (isComment(str) == true)
-        is1InstructionExecuted = true;
+        return 0;
     if (str == "pop")
         return pop();
     if (str == "clear")
@@ -60,11 +61,12 @@ int Parser::parse(std::string str, error_handling *error)
         return exit();
 
     while (getline(strstr, word, ' ')) {
-        if (counter == 1 && createOperand == true) {
+        if (counter == 1 && isPushInst == true) {
             operand = push(word);
             if (push(word) == NULL)
-                return 84;
+                return error->print_error_message(invalidInstruction, _nbLine, word);
             arithmetics.push_back(operand);
+            return 0;
         }
         if (counter == 1 && isAssertInst == true) {
             return assert();
@@ -76,7 +78,7 @@ int Parser::parse(std::string str, error_handling *error)
             return store();
         }
         if (counter == 0 && word == "push")
-            createOperand = true;
+            isPushInst = true;
         if (counter == 0 && word == "assert")
             isAssertInst = true;
         if (counter == 0 && word == "load")
@@ -86,9 +88,5 @@ int Parser::parse(std::string str, error_handling *error)
         counter += 1;
     }
 
-
-    if (is1InstructionExecuted == false)
-        return error->print_error_message(unknownInstruction);
-    is1InstructionExecuted = false;
-    return 0;
+    return error->print_error_message(unknownInstruction, _nbLine, str);
 }

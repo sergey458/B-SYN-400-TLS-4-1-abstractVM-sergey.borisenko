@@ -18,14 +18,16 @@ int execute_file(std::string path_file, error_handling *error)
 {
     std::string content_file = "";
     std::string line_file = "";
+    int nbLine = 1;
     Factory *factory = new Factory();
     Parser parser(factory, error);
 
     content_file = read_file(path_file);
     std::stringstream strstr(content_file);
     while (getline(strstr, line_file, '\n')) {
-        if (parser.parse(line_file, error) == 84)
+        if (parser.parse(line_file, nbLine, error) == 84)
             return 84;
+        nbLine += 1;
     }
 
     delete factory;

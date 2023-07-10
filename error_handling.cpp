@@ -29,24 +29,28 @@ int error_handling::check_args(int argc, char **argv)
     return 0;
 }
 
-int error_handling::print_error_message(errorType errorT)
+int error_handling::print_error_message(errorType errorT, int nbLine, std::string line)
 {
     if (errorT == divisionByZero)
-        std::cout << "Division by zero" <<std::endl;
+        std::cout << "Division or modulo by zero is impossible at line " << nbLine << " '" << line << "'" << std::endl;
+    if (errorT == unknownInstruction)
+        std::cout << "Unknown instruction used at line " << nbLine << " '" << line << "'" << std::endl;
+    if (errorT == invalidInstruction)
+        std::cout << "Incorrect using of an Instruction at line " << nbLine << " '" << line << "'" << std::endl;
     return 84;
 }
 
-int error_handling::check_if_IOperand_equal_zero(IOperand *operand)
+int error_handling::check_if_IOperand_equal_zero(IOperand *operand, int nbLine, std::string line)
 {
     if (operand->getType() == _Int8 && atoi(operand->toString().c_str()) == 0)
-        print_error_message(divisionByZero);
+        print_error_message(divisionByZero, nbLine, line);
     if (operand->getType() == _Int16 && atoi(operand->toString().c_str()) == 0)
-        print_error_message(divisionByZero);
+        print_error_message(divisionByZero, nbLine, line);
     if (operand->getType() == _Int32 && atoi(operand->toString().c_str()) == 0)
-        print_error_message(divisionByZero);
+        print_error_message(divisionByZero, nbLine, line);
     if (operand->getType() == _Float && std::stof(operand->toString().c_str()) == 0)
-        print_error_message(divisionByZero);
+        print_error_message(divisionByZero, nbLine, line);
     if (operand->getType() == _Double && std::stod(operand->toString().c_str()) == 0)
-        print_error_message(divisionByZero);
+        print_error_message(divisionByZero, nbLine, line);
     return 0;
 }

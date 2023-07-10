@@ -13,7 +13,7 @@
 Instructions::Instructions(Factory *facto)
 {
     factory = facto;
-    is1InstructionExecuted = false;
+    _nbLine = 1;
 }
 
 bool Instructions::isComment(std::string str)
@@ -53,7 +53,9 @@ IOperand* Instructions::push(std::string operand)
 {
     std::string number = determine_number(operand);
 
-    is1InstructionExecuted = true;
+    if (number == "")
+        return NULL;
+
     if (isStringNumber(number) == true) {
         if (operand.substr(0, 4) == "int8")
             return factory->createOperand(_Int8, number);
@@ -71,25 +73,21 @@ IOperand* Instructions::push(std::string operand)
 
 int Instructions::pop(void)
 {
-    is1InstructionExecuted = true;
     return 0;
 }
 
 int Instructions::clear(void)
 {
-    is1InstructionExecuted = true;
     return 0;
 }
 
 int Instructions::dup(void)
 {
-    is1InstructionExecuted = true;
     return 0;
 }
 
 int Instructions::swap(void)
 {
-    is1InstructionExecuted = true;
     return 0;
 }
 
@@ -97,13 +95,11 @@ int Instructions::dump(void)
 {
     for (int i = arithmetics.size() - 1; i >= 0; i--)
         std::cout << arithmetics[i]->toString() << std::endl;
-    is1InstructionExecuted = true;
     return 0;
 }
 
 int Instructions::assert(void)
 {
-    is1InstructionExecuted = true;
     return 0;
 }
 
@@ -137,7 +133,6 @@ int Instructions::add_mul(std::string instruction)
         arithmetics.pop_back();
         arithmetics.push_back(sum_prod);
     }
-    is1InstructionExecuted = true;
     return 0;
 }
 
@@ -154,12 +149,12 @@ int Instructions::sub_div_mod(std::string instruction)
     if (arithmetics.size() >= 2 && instruction == "sub")
         diff = preLast->operator-(*Last);
     if (arithmetics.size() >= 2 && instruction == "div") {
-        if (_error != NULL && _error->check_if_IOperand_equal_zero(Last) == 84)
+        if (_error != NULL && _error->check_if_IOperand_equal_zero(Last, _nbLine, instruction) == 84)
             return 84;
         diff = preLast->operator/(*Last);
     }
     if (arithmetics.size() >= 2 && instruction == "mod") {
-        if (_error != NULL && _error->check_if_IOperand_equal_zero(Last) == 84)
+        if (_error != NULL && _error->check_if_IOperand_equal_zero(Last, _nbLine, instruction) == 84)
             return 84;
         diff = preLast->operator%(*Last);
     }
@@ -172,30 +167,25 @@ int Instructions::sub_div_mod(std::string instruction)
             return 84;
         arithmetics.push_back(diff);
     }
-    is1InstructionExecuted = true;
     return 0;
 }
 
 int Instructions::load(void)
 {
-    is1InstructionExecuted = true;
     return 0;
 }
 
 int Instructions::store(void)
 {
-    is1InstructionExecuted = true;
     return 0;
 }
 
 int Instructions::print(void)
 {
-    is1InstructionExecuted = true;
     return 0;
 }
 
 int Instructions::exit(void)
 {
-    is1InstructionExecuted = true;
     return 0;
 }

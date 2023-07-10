@@ -17,7 +17,7 @@
 class Parser : public Instructions {
     public:
         Parser(Factory *facto, error_handling *error);
-        int parse(std::string str, error_handling *error);
+        int parse(std::string str, int nbLine, error_handling *error);
 };
 
 #endif

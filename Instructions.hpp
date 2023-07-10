@@ -17,7 +17,7 @@ class Instructions {
     protected:
         Factory *factory;
         error_handling *_error;
-        bool is1InstructionExecuted;
+        int _nbLine;
     public:
         Instructions(Factory *factory);
         bool isComment(std::string str);

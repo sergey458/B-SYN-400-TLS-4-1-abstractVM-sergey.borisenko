@@ -29,12 +29,18 @@ int execute_instructions(error_handling *error, std::string content_file)
     Factory *factory = new Factory();
     Parser parser(factory, error);
     std::stringstream strstr(content_file);
+    int exit = 0;
 
     while (getline(strstr, line_file, '\n')) {
-        if (parser.parse(line_file, nbLine, error) == 84)
+        exit = parser.parse(line_file, nbLine, error);
+        if (exit == 84)
             return delete_pointers_and_return(error, factory, 84);
+        if (exit == 1)
+            break;
         nbLine += 1;
     }
+    if (exit != 1)
+        error->print_error_message(noExit, nbLine);
     delete error;
     delete factory;
     return 0;

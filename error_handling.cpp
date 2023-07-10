@@ -37,6 +37,18 @@ int error_handling::print_error_message(errorType errorT, int nbLine, std::strin
         std::cout << "Unknown instruction used at line " << nbLine << " '" << line << "'" << std::endl;
     if (errorT == invalidInstruction)
         std::cout << "Incorrect using of an Instruction at line " << nbLine << " '" << line << "'" << std::endl;
+    if (errorT == instructionImpossible)
+        std::cout << "Can't execute following instruction in this context at line " << nbLine << " '" << line << "'" << std::endl;
+    if (errorT == notNumber)
+        std::cout << "This instruction need a number at line " << nbLine << " '" << line << "'" << std::endl;
+    if (errorT == assertIsInvalid)
+        std::cout << "The last operand don't correspond to the assert parameter at line " << nbLine << " '" << line << "'" << std::endl;
+    if (errorT == nothingInRegister)
+        std::cout << "Can't execute 'load' without before 'store' at line" << nbLine << " '" << line << "'" << std::endl;
+    if (errorT == noExit)
+        std::cout << "There is no 'exit' instruction" << std::endl;
+    if (errorT == isNotInt32)
+        std::cout << "The last operand isn't a 8-bit integer at line " << nbLine << " '" << line << "'" << std::endl;
     return 84;
 }
 

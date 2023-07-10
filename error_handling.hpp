@@ -15,7 +15,13 @@
 enum errorType {
     unknownInstruction,
     divisionByZero,
-    invalidInstruction
+    invalidInstruction,
+    instructionImpossible,
+    notNumber,
+    assertIsInvalid,
+    nothingInRegister,
+    noExit,
+    isNotInt32
 };
 
 class error_handling {

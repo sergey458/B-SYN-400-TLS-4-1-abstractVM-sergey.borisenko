@@ -34,13 +34,13 @@ int Parser::parse(std::string str, int nbLine, error_handling *error)
     if (isComment(str) == true)
         return 0;
     if (str == "pop")
-        return pop();
+        return pop(str);
     if (str == "clear")
         return clear();
     if (str == "dup")
-        return dup();
+        return dup(str);
     if (str == "swap")
-        return swap();
+        return swap(str);
     if (str == "dump")
         return dump();
 
@@ -56,7 +56,7 @@ int Parser::parse(std::string str, int nbLine, error_handling *error)
         return sub_div_mod("mod");
 
     if (str == "print")
-        return print();
+        return print(str);
     if (str == "exit")
         return exit();
 
@@ -68,14 +68,12 @@ int Parser::parse(std::string str, int nbLine, error_handling *error)
             arithmetics.push_back(operand);
             return 0;
         }
-        if (counter == 1 && isAssertInst == true) {
-            return assert();
-        }
-        if (counter == 1 && isLoadInst == true) {
-            return load();
-        }
+        if (counter == 1 && isAssertInst == true)
+            return assert(str, word);
+        if (counter == 1 && isLoadInst == true)
+            return load(str);
         if (counter == 1 && isStoreInst == true) {
-            return store();
+            return store(str);
         }
         if (counter == 0 && word == "push")
             isPushInst = true;

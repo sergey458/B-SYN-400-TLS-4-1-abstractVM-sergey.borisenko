@@ -77,23 +77,61 @@ IOperand* Instructions::push(std::string operand)
     return NULL;
 }
 
-int Instructions::pop(void)
+int Instructions::pop(std::string instruction)
 {
+    IOperand *operand = NULL;
+
+    if (arithmetics.size() == 0)
+        return _error->print_error_message(instructionImpossible, _nbLine, instruction);
+    operand = arithmetics[arithmetics.size() - 1];
+    arithmetics.pop_back();
+    delete operand;
     return 0;
 }
 
 int Instructions::clear(void)
 {
+    IOperand *operand = NULL;
+
+    for (int i = arithmetics.size() - 1; i >= 0; i--) {
+        operand = arithmetics[i];
+        arithmetics.pop_back();
+        delete operand;
+    }
     return 0;
 }
 
-int Instructions::dup(void)
+int Instructions::dup(std::string instruction)
 {
+    IOperand *operand = NULL;
+    IOperand *operandCopy = NULL;
+    eOperandType type = _Int8;
+    std::string value = "";
+
+    if (arithmetics.size() == 0)
+        return _error->print_error_message(instructionImpossible, _nbLine, instruction);
+    
+    operand = arithmetics[arithmetics.size() - 1];
+    type = operand->getType();
+    value = operand->toString();
+    operandCopy = factory->createOperand(type, value);
+    arithmetics.push_back(operandCopy);
     return 0;
 }
 
-int Instructions::swap(void)
+int Instructions::swap(std::string instruction)
 {
+    IOperand *Last = NULL;
+    IOperand *preLast = NULL;
+
+    if (arithmetics.size() < 2)
+        return _error->print_error_message(instructionImpossible, _nbLine, instruction);
+    Last = arithmetics[arithmetics.size() - 1];
+    preLast = arithmetics[arithmetics.size() - 2];
+    arithmetics.pop_back();
+    arithmetics.pop_back();
+    arithmetics.push_back(Last);
+    arithmetics.push_back(preLast);
     return 0;
 }
 
@@ -104,8 +142,35 @@ int Instructions::dump(void)
     return 0;
 }
 
-int Instructions::assert(void)
+int Instructions::assert(std::string instruction, std::string operand)
 {
+    std::string numberV = "";
+    eOperandType typeV = _Int8;
+    std::string valueIn = "";
+    eOperandType typeIn = _Int8;
+
+    if (arithmetics.size() == 0)
+        return _error->print_error_message(instructionImpossible, _nbLine, instruction);
+    
+    numberV = determine_number(operand);
+    if (numberV == "")
+        return _error->print_error_message(notNumber, _nbLine, instruction);
+    if (isStringNumber(numberV) == true) {
+        if (operand.substr(0, 4) == "int8")
+            typeV = _Int8;
+        if (operand.substr(0, 5) == "int16")
+            typeV = _Int16;
+        if (operand.substr(0, 5) == "int32")
+            typeV = _Int32;
+        if (operand.substr(0, 5) == "float")
+            typeV = _Float;
+        if (operand.substr(0, 6) == "double")
+            typeV = _Double;
+    }
+    typeIn = arithmetics[arithmetics.size() - 1]->getType();
+    valueIn = arithmetics[arithmetics.size() - 1]->toString();
+    if (typeV != typeIn || numberV != valueIn)
+        return _error->print_error_message(assertIsInvalid, _nbLine, instruction);
     return 0;
 }
 
@@ -138,8 +203,9 @@ int Instructions::add_mul(std::string instruction)
         arithmetics.pop_back();
         arithmetics.pop_back();
         arithmetics.push_back(sum_prod);
+        return 0;
     }
-    return 0;
+    return _error->print_error_message(instructionImpossible, _nbLine, instruction);
 }
 
 int Instructions::sub_div_mod(std::string instruction)
@@ -172,26 +238,30 @@ int Instructions::sub_div_mod(std::string instruction)
         if (diff == NULL)
             return 84;
         arithmetics.push_back(diff);
+        return 0;
     }
-    return 0;
+    return _error->print_error_message(instructionImpossible, _nbLine, instruction);
 }
 
-int Instructions::load(void)
+int Instructions::load(std::string instruction)
 {
     return 0;
 }
 
-int Instructions::store(void)
+int Instructions::store(std::string instruction)
 {
     return 0;
 }
 
-int Instructions::print(void)
+int Instructions::print(std::string instruction)
 {
+    if (arithmetics[arithmetics.size() - 1]->getType() != _Int8)
+        return _error->print_error_message(isNotInt32, _nbLine, instruction);
+    std::cout << arithmetics[arithmetics.size() - 1]->toString() << std::endl;
     return 0;
 }
 
 int Instructions::exit(void)
 {
-    return 0;
+    return 1;
 }

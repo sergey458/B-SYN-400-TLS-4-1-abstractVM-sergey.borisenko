@@ -16,6 +16,12 @@ Instructions::Instructions(Factory *facto)
     _nbLine = 1;
 }
 
+Instructions::~Instructions()
+{
+    for (int i = 0; i < arithmetics.size(); i++)
+        delete arithmetics[i];
+}
+
 bool Instructions::isComment(std::string str)
 {
     int i = 0;

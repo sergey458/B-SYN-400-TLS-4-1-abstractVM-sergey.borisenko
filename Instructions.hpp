@@ -20,6 +20,7 @@ class Instructions {
         int _nbLine;
     public:
         Instructions(Factory *factory);
+        ~Instructions();
         bool isComment(std::string str);
         IOperand* push(std::string word);
         int pop(void);

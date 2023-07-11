@@ -51,6 +51,8 @@ int error_handling::print_error_message(errorType errorT, int nbLine, std::strin
         std::cout << "The last operand isn't a 8-bit integer at line " << nbLine << " '" << line << "'" << std::endl;
     if (errorT == overflowUnderflow)
         std::cout << "Value too big to be used in program at line " << nbLine << " '" << line << "'" << std::endl;
+    if (errorT == emptyRegister)
+        std::cout << "The register is empty, can't load at line " << nbLine << " '" << line << "'" << std::endl;
     return 84;
 }
 

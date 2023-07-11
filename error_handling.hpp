@@ -22,7 +22,8 @@ enum errorType {
     nothingInRegister,
     noExit,
     isNotInt32,
-    overflowUnderflow
+    overflowUnderflow,
+    emptyRegister
 };
 
 class error_handling {

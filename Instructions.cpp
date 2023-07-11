@@ -15,6 +15,7 @@ Instructions::Instructions(Factory *facto)
 {
     factory = facto;
     _nbLine = 1;
+    _register = NULL;
 }
 
 Instructions::~Instructions()
@@ -261,11 +262,27 @@ int Instructions::sub_div_mod(std::string instruction)
 
 int Instructions::load(std::string instruction)
 {
+    IOperand *newOperand = NULL;
+
+    if (_register == NULL)
+        return _error->print_error_message(emptyRegister, _nbLine, instruction);
+
+    newOperand = factory->createOperand(_register->getType(), _register->toString());
+    arithmetics.push_back(newOperand);
     return 0;
 }
 
 int Instructions::store(std::string instruction)
 {
+    IOperand *operand = NULL;
+
+    if (arithmetics.size() == 0)
+        return _error->print_error_message(instructionImpossible, _nbLine, instruction);
+    operand = arithmetics[arithmetics.size() - 1];
+    arithmetics.pop_back();
+    if (_register != NULL)
+        delete _register;
+    _register = operand;
     return 0;
 }
 

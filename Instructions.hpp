@@ -37,6 +37,7 @@ class Instructions {
         int exit(void);
         std::string determine_number(std::string operand);
         std::vector<IOperand*> arithmetics;
+        IOperand *_register;
 };
 
 #endif

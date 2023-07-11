@@ -79,7 +79,7 @@ bool Instructions::isComment(std::string str)
     while (str[i] != '\0' || isCommentFinded == false) {
         if (str[i] == ';')
             return true;
-        if (str[i] != ' ' && str[i] != ';' && str[i] != '\n')
+        if (str[i] != ' ' && str[i] != ';' && str[i] != '\n' && str[i] != '\t')
             return false;
         i += 1;
     }

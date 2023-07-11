@@ -31,13 +31,13 @@ class Instructions {
         int assert(std::string instruction, std::string operand);
         int add_mul(std::string instruction);
         int sub_div_mod(std::string instruction);
-        int load(std::string instruction);
-        int store(std::string instruction);
+        int load(std::string instruction, std::string index);
+        int store(std::string instruction, std::string index);
         int print(std::string instruction);
         int exit(void);
         std::string determine_number(std::string operand);
         std::vector<IOperand*> arithmetics;
-        IOperand *_register;
+        IOperand *_register[16];
 };
 
 #endif

@@ -15,7 +15,22 @@ Instructions::Instructions(Factory *facto)
 {
     factory = facto;
     _nbLine = 1;
-    _register = NULL;
+    _register[0] = NULL;
+    _register[1] = NULL;
+    _register[2] = NULL;
+    _register[3] = NULL;
+    _register[4] = NULL;
+    _register[5] = NULL;
+    _register[6] = NULL;
+    _register[7] = NULL;
+    _register[8] = NULL;
+    _register[9] = NULL;
+    _register[10] = NULL;
+    _register[11] = NULL;
+    _register[12] = NULL;
+    _register[13] = NULL;
+    _register[14] = NULL;
+    _register[15] = NULL;
 }
 
 Instructions::~Instructions()
@@ -260,29 +275,46 @@ int Instructions::sub_div_mod(std::string instruction)
     return _error->print_error_message(instructionImpossible, _nbLine, instruction);
 }
 
-int Instructions::load(std::string instruction)
+int Instructions::load(std::string instruction, std::string index)
 {
     IOperand *newOperand = NULL;
+    std::string number = determine_number(index);
+    int idx = -1;
 
-    if (_register == NULL)
-        return _error->print_error_message(emptyRegister, _nbLine, instruction);
+    if (number == "")
+        return 84;
+    if (isStringNumber(number) == true) {
+        idx = atoi(number.c_str());
 
-    newOperand = factory->createOperand(_register->getType(), _register->toString());
-    arithmetics.push_back(newOperand);
+        if (_register[idx] == NULL)
+            return _error->print_error_message(emptyRegister, _nbLine, instruction);
+
+        newOperand = factory->createOperand(_register[idx]->getType(), _register[idx]->toString());
+        arithmetics.push_back(newOperand);
+    }
     return 0;
 }
 
-int Instructions::store(std::string instruction)
+int Instructions::store(std::string instruction, std::string index)
 {
     IOperand *operand = NULL;
+    std::string number = determine_number(index);
+    int idx = -1;
 
     if (arithmetics.size() == 0)
         return _error->print_error_message(instructionImpossible, _nbLine, instruction);
     operand = arithmetics[arithmetics.size() - 1];
     arithmetics.pop_back();
-    if (_register != NULL)
-        delete _register;
-    _register = operand;
+
+    if (number == "")
+        return 84;
+    if (isStringNumber(number) == true) {
+        idx = atoi(number.c_str());
+
+        if (_register[idx] != NULL)
+            delete _register[idx];
+        _register[idx] = operand;
+    }
     return 0;
 }
 

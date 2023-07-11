@@ -71,9 +71,9 @@ int Parser::parse(std::string str, int nbLine, error_handling *error)
         if (counter == 1 && isAssertInst == true)
             return assert(str, word);
         if (counter == 1 && isLoadInst == true)
-            return load(str);
+            return load(str, word);
         if (counter == 1 && isStoreInst == true) {
-            return store(str);
+            return store(str, word);
         }
         if (counter == 0 && word == "push")
             isPushInst = true;

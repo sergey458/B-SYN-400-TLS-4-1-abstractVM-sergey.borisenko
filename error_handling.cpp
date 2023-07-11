@@ -53,6 +53,8 @@ int error_handling::print_error_message(errorType errorT, int nbLine, std::strin
         std::cout << "Value too big to be used in program at line " << nbLine << " '" << line << "'" << std::endl;
     if (errorT == emptyRegister)
         std::cout << "The register is empty, can't load at line " << nbLine << " '" << line << "'" << std::endl;
+    if (errorT == registerNot0to15)
+        std::cout << "The register must be between 0 and 15 at line " << nbLine << " '" << line << "'" << std::endl;
     return 84;
 }
 

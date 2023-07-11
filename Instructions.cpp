@@ -282,10 +282,12 @@ int Instructions::load(std::string instruction, std::string index)
     int idx = -1;
 
     if (number == "")
-        return 84;
+        return _error->print_error_message(invalidInstruction, _nbLine, instruction);
     if (isStringNumber(number) == true) {
         idx = atoi(number.c_str());
 
+        if (idx > 15 || 0 < idx)
+            return _error->print_error_message(registerNot0to15, _nbLine, instruction);
         if (_register[idx] == NULL)
             return _error->print_error_message(emptyRegister, _nbLine, instruction);
 
@@ -307,10 +309,11 @@ int Instructions::store(std::string instruction, std::string index)
     arithmetics.pop_back();
 
     if (number == "")
-        return 84;
+        return _error->print_error_message(invalidInstruction, _nbLine, instruction);
     if (isStringNumber(number) == true) {
         idx = atoi(number.c_str());
-
+        if (idx > 15 || 0 < idx)
+            return _error->print_error_message(registerNot0to15, _nbLine, instruction);
         if (_register[idx] != NULL)
             delete _register[idx];
         _register[idx] = operand;

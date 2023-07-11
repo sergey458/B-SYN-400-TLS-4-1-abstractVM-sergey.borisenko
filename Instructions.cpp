@@ -9,6 +9,7 @@
 #include "myLib/myLib.hpp"
 
 #include <iostream>
+#include <stdio.h>
 
 Instructions::Instructions(Factory *facto)
 {
@@ -255,9 +256,16 @@ int Instructions::store(std::string instruction)
 
 int Instructions::print(std::string instruction)
 {
+    int nb = 0;
+    char ascii = ' ';
+
+    if (arithmetics.size() == 0)
+        return _error->print_error_message(instructionImpossible, _nbLine, instruction);
     if (arithmetics[arithmetics.size() - 1]->getType() != _Int8)
         return _error->print_error_message(isNotInt32, _nbLine, instruction);
-    std::cout << arithmetics[arithmetics.size() - 1]->toString() << std::endl;
+    nb = atoi(arithmetics[arithmetics.size() - 1]->toString().c_str());
+    ascii = nb;
+    std::cout << ascii << std::endl;
     return 0;
 }
 

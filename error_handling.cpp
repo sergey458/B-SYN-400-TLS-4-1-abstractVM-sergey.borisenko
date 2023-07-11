@@ -49,6 +49,8 @@ int error_handling::print_error_message(errorType errorT, int nbLine, std::strin
         std::cout << "There is no 'exit' instruction" << std::endl;
     if (errorT == isNotInt32)
         std::cout << "The last operand isn't a 8-bit integer at line " << nbLine << " '" << line << "'" << std::endl;
+    if (errorT == overflowUnderflow)
+        std::cout << "Value too big to be used in program at line " << nbLine << " '" << line << "'" << std::endl;
     return 84;
 }
 
@@ -64,5 +66,41 @@ int error_handling::check_if_IOperand_equal_zero(IOperand *operand, int nbLine, 
         return print_error_message(divisionByZero, nbLine, line);
     if (operand->getType() == _Double && std::stod(operand->toString().c_str()) == 0)
         return print_error_message(divisionByZero, nbLine, line);
+    return 0;
+}
+
+int error_handling::check_overflow_underflow(std::string operand, int nbLine, std::string number, eOperandType type)
+{
+    double dbl = 0;
+
+    if (type == _Int8) {
+        if (number.length() > 4)
+            return 84;
+        dbl = atoi(number.c_str());
+        if (dbl > 127 || dbl < -128)
+            return 84;
+    }
+    if (type == _Int16) {
+        if (number.length() > 6)
+            return 84;
+        dbl = atoi(number.c_str());
+        if (dbl > 32767 || dbl < -32768)
+            return 84;
+    }
+    if (type == _Int32) {
+        if (number.length() > 6)
+            return 84;
+        dbl = atoi(number.c_str());
+        if (dbl > 32767 || dbl < -32768)
+            return 84;
+    }
+    if (type == _Float) {
+        if (number.length() > 36)
+            return 84;
+    }
+    if (type == _Double) {
+        if (number.length() > 36)
+            return 84;
+    }
     return 0;
 }

@@ -63,7 +63,7 @@ int Parser::parse(std::string str, int nbLine, error_handling *error)
     while (getline(strstr, word, ' ')) {
         if (counter == 1 && isPushInst == true) {
             operand = push(word);
-            if (push(word) == NULL)
+            if (operand == NULL)
                 return error->print_error_message(invalidInstruction, _nbLine, word);
             arithmetics.push_back(operand);
             return 0;

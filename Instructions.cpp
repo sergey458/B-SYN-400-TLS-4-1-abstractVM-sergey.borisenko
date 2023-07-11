@@ -64,16 +64,31 @@ IOperand* Instructions::push(std::string operand)
         return NULL;
 
     if (isStringNumber(number) == true) {
-        if (operand.substr(0, 4) == "int8")
+        if (operand.substr(0, 4) == "int8") {
+            if (_error->check_overflow_underflow(operand, _nbLine, number, _Int8) == 84)
+                return NULL;
             return factory->createOperand(_Int8, number);
-        if (operand.substr(0, 5) == "int16")
+        }
+        if (operand.substr(0, 5) == "int16") {
+            if (_error->check_overflow_underflow(operand, _nbLine, number, _Int16) == 84)
+                return NULL;
             return factory->createOperand(_Int16, number);
-        if (operand.substr(0, 5) == "int32")
+        }
+        if (operand.substr(0, 5) == "int32") {
+            if (_error->check_overflow_underflow(operand, _nbLine, number, _Int32) == 84)
+                return NULL;
             return factory->createOperand(_Int32, number);
-        if (operand.substr(0, 5) == "float")
+        }
+        if (operand.substr(0, 5) == "float") {
+            if (_error->check_overflow_underflow(operand, _nbLine, number, _Float) == 84)
+                return NULL;
             return factory->createOperand(_Float, number);
-        if (operand.substr(0, 6) == "double")
+        }
+        if (operand.substr(0, 6) == "double") {
+            if (_error->check_overflow_underflow(operand, _nbLine, number, _Double) == 84)
+                return NULL;
             return factory->createOperand(_Double, number);
+        }
     }
     return NULL;
 }

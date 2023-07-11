@@ -21,7 +21,8 @@ enum errorType {
     assertIsInvalid,
     nothingInRegister,
     noExit,
-    isNotInt32
+    isNotInt32,
+    overflowUnderflow
 };
 
 class error_handling {
@@ -30,6 +31,7 @@ class error_handling {
         int check_args(int argc, char **argv);
         int print_error_message(errorType errorT, int nbLine, std::string line = "");
         int check_if_IOperand_equal_zero(IOperand *operand, int nbLine, std::string line = "");
+        int check_overflow_underflow(std::string operand, int nbLine, std::string number, eOperandType type);
 };
 
 #endif

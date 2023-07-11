@@ -37,6 +37,38 @@ Instructions::~Instructions()
 {
     for (int i = 0; i < arithmetics.size(); i++)
         delete arithmetics[i];
+    if (_register[0] != NULL)
+        delete _register[0];
+    if (_register[1] != NULL)
+        delete _register[1];
+    if (_register[2] != NULL)
+        delete _register[2];
+    if (_register[3] != NULL)
+        delete _register[3];
+    if (_register[4] != NULL)
+        delete _register[4];
+    if (_register[5] != NULL)
+        delete _register[5];
+    if (_register[6] != NULL)
+        delete _register[6];
+    if (_register[7] != NULL)
+        delete _register[7];
+    if (_register[8] != NULL)
+        delete _register[8];
+    if (_register[9] != NULL)
+        delete _register[9];
+    if (_register[10] != NULL)
+        delete _register[10];
+    if (_register[11] != NULL)
+        delete _register[11];
+    if (_register[12] != NULL)
+        delete _register[12];
+    if (_register[13] != NULL)
+        delete _register[13];
+    if (_register[14] != NULL)
+        delete _register[14];
+    if (_register[0] != NULL)
+        delete _register[15];
 }
 
 bool Instructions::isComment(std::string str)

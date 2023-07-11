@@ -35,13 +35,6 @@ std::string Parser::remove_spaces_and_tabs(std::string str)
 
 int Parser::parse(std::string str, int nbLine, error_handling *error)
 {
-    //std::stringstream strstr(str);
-    //std::string word = "";
-    //int counter = 0;
-    //bool isPushInst = false;
-    //bool isAssertInst = false;
-    //bool isLoadInst= false;
-    //bool isStoreInst = false;
     std::string strSpaces = str;
     IOperand *operand = NULL;
     _nbLine = nbLine;
@@ -50,33 +43,6 @@ int Parser::parse(std::string str, int nbLine, error_handling *error)
     if (isComment(str) == true)
         return 0;
 
-    // while (getline(strstr, word, ' ')) {
-    //     word = remove_spaces_and_tabs(word);
-    //     std::cout << word << std::endl;
-    //     if (counter == 1 && isPushInst == true) {
-    //         operand = push(word);
-    //         if (operand == NULL)
-    //             return error->print_error_message(invalidInstruction, _nbLine, word);
-    //         arithmetics.push_back(operand);
-    //         return 0;
-    //     }
-    //     if (counter == 1 && isAssertInst == true)
-    //         return assert(str, word);
-    //     if (counter == 1 && isLoadInst == true)
-    //         return load(str, word);
-    //     if (counter == 1 && isStoreInst == true) {
-    //         return store(str, word);
-    //     }
-    //     if (counter == 0 && word == "push")
-    //         isPushInst = true;
-    //     if (counter == 0 && word == "assert")
-    //         isAssertInst = true;
-    //     if (counter == 0 && word == "load")
-    //         isLoadInst = true;
-    //     if (counter == 0 && word == "store")
-    //         isStoreInst = true;
-    //     counter += 1;
-    // }
     str = remove_spaces_and_tabs(str);
 
     if (str.substr(0, 4) == "push") {
@@ -96,7 +62,6 @@ int Parser::parse(std::string str, int nbLine, error_handling *error)
         return store(str, str.substr(5));
     }
 
-    //str = remove_spaces_and_tabs(str);
     if (str == "pop")
         return pop(strSpaces);
     if (str == "clear")

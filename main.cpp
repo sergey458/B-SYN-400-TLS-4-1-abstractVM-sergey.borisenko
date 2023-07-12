@@ -40,7 +40,7 @@ int execute_instructions(error_handling *error, std::string content_file)
         nbLine += 1;
     }
     if (exit != 1)
-        error->print_error_message(noExit, nbLine);
+        return error->print_error_message(noExit, nbLine);
     delete error;
     delete factory;
     return 0;

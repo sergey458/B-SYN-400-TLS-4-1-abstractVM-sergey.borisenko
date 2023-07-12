@@ -104,6 +104,8 @@ std::string Instructions::determine_number(std::string word)
             isParanthesis = true;
         i += 1;
     }
+    if (isParanthesis != false)
+        return "";
     return number;
 }
 
@@ -112,6 +114,10 @@ IOperand* Instructions::push(std::string operand)
     std::string number = determine_number(operand);
 
     if (number == "")
+        return NULL;
+
+    if (operand != "int8(" + number + ")" && operand != "int16(" + number + ")" && operand != "int32(" + number + ")"
+     && operand != "float(" + number + ")" && operand != "double(" + number + ")")
         return NULL;
 
     if (isStringNumber(number) == true) {

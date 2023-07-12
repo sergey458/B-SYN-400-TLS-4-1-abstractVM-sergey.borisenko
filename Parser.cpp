@@ -91,5 +91,5 @@ int Parser::parse(std::string str, int nbLine, error_handling *error)
 
     if (str == "")
         return 0;
-    return error->print_error_message(unknownInstruction, _nbLine, str);
+    return error->print_error_message(unknownInstruction, _nbLine, strSpaces);
 }

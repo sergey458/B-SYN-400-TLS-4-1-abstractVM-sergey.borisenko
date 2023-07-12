@@ -92,10 +92,10 @@ int error_handling::check_overflow_underflow(std::string operand, int nbLine, st
             return 84;
     }
     if (type == _Int32) {
-        if (number.length() > 6)
+        if (number.length() > 11)
             return 84;
-        dbl = atoi(number.c_str());
-        if (dbl > 32767 || dbl < -32768)
+        dbl = std::stod(number.c_str());
+        if (dbl > 2147483647 || dbl < -2147483648)
             return 84;
     }
     if (type == _Float) {

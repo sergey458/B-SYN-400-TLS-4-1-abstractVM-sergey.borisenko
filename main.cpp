@@ -39,10 +39,12 @@ int execute_instructions(error_handling *error, std::string content_file)
             break;
         nbLine += 1;
     }
-    if (exit != 1)
-        return error->print_error_message(noExit, nbLine);
-    delete error;
+    if (exit != 1) {
+        exit = error->print_error_message(noExit, nbLine);
+        return delete_pointers_and_return(error, factory, 84);
+    }
     delete factory;
+    delete error;
     return 0;
 }
 

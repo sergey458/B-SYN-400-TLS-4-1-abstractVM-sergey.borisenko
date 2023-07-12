@@ -93,8 +93,11 @@ std::string Instructions::determine_number(std::string word)
     bool isParanthesis = false;
 
     while (word[i] != '\0') {
-        if (word[i] == ')')
+        if (word[i] == ')') {
             isParanthesis = false;
+            if (word[i + 1] != '\0')
+                return "";
+        }
         if (isParanthesis == true)
             number += word[i];
         if (word[i] == '(')

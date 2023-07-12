@@ -67,7 +67,7 @@ Instructions::~Instructions()
         delete _register[13];
     if (_register[14] != NULL)
         delete _register[14];
-    if (_register[0] != NULL)
+    if (_register[15] != NULL)
         delete _register[15];
 }
 
